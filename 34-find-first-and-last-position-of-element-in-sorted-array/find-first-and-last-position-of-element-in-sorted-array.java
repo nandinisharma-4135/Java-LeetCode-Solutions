@@ -1,57 +1,59 @@
 class Solution {
     public int[] searchRange(int[] nums, int target) {
         int[] output = {-1, -1};
-        output[0] = firstOccurrence(nums, target);
-        output[1] = lastOccurrence(nums,  target);
+        output[0] = firstOcurrence(nums, target);
+        output[1] = lastOcurrence(nums, target);
         return output;
     }
-       public int firstOccurrence(int[] nums, int target) { 
-        int ans = -1;
-        int left = 0;
-        int right = nums.length - 1;
-        while(left<=right)
+public int firstOcurrence(int[] nums, int target)
+{
+    int ans = -1;
+    int left = 0;
+    int right = nums.length-1;
+    while(left<=right)
+    {
+        int mid = (left+right)/2;
+        if(nums[mid]==target)
         {
-            int mid = (left+right)/2;
-            if(nums[mid]==target)
-            {
-                ans = mid;
-                right = mid - 1;
-            }
-            else if(nums[mid]<target)
-            {
-                left = mid + 1;
-            }
-            else
-            {
-                right =  mid - 1;
-            }
+            ans=mid;
+            right=mid-1;
         }
-        return ans;
-        }
-
- public int lastOccurrence(int[] nums, int target) {
-        int ans = -1;
-        int left = 0;
-        int right = nums.length - 1;
-         while(left<=right)
+        else if(nums[mid]<target)
         {
-            int mid = (left+right)/2;
-            if(nums[mid]==target)
-            {
-                ans = mid;
-                left = mid + 1;
-            }
-            else if(nums[mid]<target)
-            {
-                left = mid + 1;
-            }
-            else
-            {
-                right =  mid - 1;
-            }
+            left=mid+1;
         }
-        
-        return ans;
+        else
+        {
+            right=mid-1;
+        }
     }
+    return ans;
+}
 
+public int lastOcurrence(int[] nums, int target)
+{
+    int ans = -1;
+    int left = 0;
+    int right = nums.length-1;
+    while(left<=right)
+    {
+        int mid = (left+right)/2;
+        if(nums[mid]==target)
+        {
+            ans=mid;
+            left=mid+1;
+        }
+        else if(nums[mid]<target)
+        {
+            left=mid+1;
+        }
+        else
+        {
+            right=mid-1;
+        }
+       
+    }
+    return ans;
+}
+    
 }
