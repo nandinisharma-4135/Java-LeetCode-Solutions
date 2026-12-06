@@ -4,22 +4,21 @@ class Solution {
         ArrayList<Integer> list = new ArrayList<>();
         for(int i = 0; i<nums.length; i++)
         {
-            for(int j = i+1; j<nums.length; j++)
-            {
-                 if(nums[i]+nums[j]==target)
+        for(int j = i+1; j<nums.length; j++)
+        {
+            if(nums[i]+nums[j]==target)
             {
                 list.add(i);
                 list.add(j);
             }
-            }
-           
+        } 
         }
+      
         int[] arr = new int[list.size()];
-        for(int i = 0; i<list.size(); i++)
+        for(int j = 0; j<list.size(); j++)
         {
-            arr[i] = list.get(i);
+            arr[j] = list.get(j);
         }
-return arr;
-        
+        return arr;
     }
 }
